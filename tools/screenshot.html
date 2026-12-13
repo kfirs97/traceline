@@ -1,0 +1,65 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;width:1280px;height:760px;background:#1e1e1e;font:13px -apple-system,"Segoe UI",sans-serif;color:#ccc;display:grid;grid-template-columns:48px 300px 1fr;grid-template-rows:1fr 22px;overflow:hidden}
+.act{background:#333;grid-row:1;display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:18px}
+.act svg{width:24px;height:24px;color:#858585}.act .on{color:#fff;border-left:2px solid #fff;padding-left:10px;margin-left:-12px}
+.side{background:#252526;grid-row:1;overflow:hidden}.side h3{font-size:11px;font-weight:600;letter-spacing:.5px;margin:0;padding:10px 20px;color:#bbb}
+.sec{font-size:11px;font-weight:700;padding:4px 10px;background:#2d2d2d;color:#ccc}
+.row{display:flex;align-items:center;gap:6px;height:22px;white-space:nowrap;padding-right:8px}.row .d{color:#8b8b8b;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.row.sel{background:#04395e;outline:1px solid #007fd4}.ic{width:16px;text-align:center;color:#c5c5c5}
+.main{grid-row:1;display:flex;flex-direction:column;min-width:0}
+.tabs{height:35px;background:#252526;display:flex}.tab{padding:9px 14px;background:#1e1e1e;color:#fff;border-top:1px solid #0078d4}
+.ed{flex:1;position:relative;font:14px/21px Menlo,monospace;padding-top:6px}
+.l{display:block;white-space:pre;height:21px}.n{display:inline-block;width:52px;text-align:right;padding-right:22px;color:#6e7681}.l.ai{background:rgba(168,120,255,.10);box-shadow:inset 2px 0 0 rgba(168,120,255,.75)}
+.l.cur .n{color:#c6c6c6}.ghost{color:#7d7d9a;font-style:italic;margin-left:3em}
+.k{color:#569cd6}.f{color:#dcdcaa}.s{color:#ce9178}.t{color:#4ec9b0}.c{color:#6a9955}.v{color:#9cdcfe}.num{color:#b5cea8}
+.hover{position:absolute;left:330px;top:258px;width:560px;background:#252526;border:1px solid #454545;box-shadow:0 4px 16px rgba(0,0,0,.5);font:13px/19px -apple-system,sans-serif;padding:10px 12px;color:#ccc}
+.hover b{color:#e8e8e8}.hover q{display:block;border-left:3px solid #555;padding:2px 10px;margin:8px 0;color:#bbb;quotes:none}.hover a{color:#3794ff;text-decoration:none}
+.status{grid-column:1/4;background:#007acc;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-size:12px}
+</style></head><body>
+<div class="act">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h9l4 4v14H6z"/></svg>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8M18 10c0 4-6 3-11 7"/></svg>
+ <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5h9M3 10h6M3 15h9M3 20h5"/><path d="M17.5 7.5l1.1 2.6 2.6 1.1-2.6 1.1-1.1 2.6-1.1-2.6-2.6-1.1 2.6-1.1z" fill="currentColor"/></svg></span>
+</div>
+<div class="side">
+ <h3>TRACELINE</h3>
+ <div class="sec">⌄ AGENT SESSIONS</div>
+ <div class="row" style="padding-left:8px"><span class="ic">⌄</span><span class="ic">✦</span>Checkout coupons <span class="d">Claude Code · 1 hr ago · 3 files</span></div>
+ <div class="row sel" style="padding-left:24px"><span class="ic">⌄</span><span class="ic">💬</span>add a SAVE10 coupon that takes 10% off <span class="d">1 hr ago</span></div>
+ <div class="row" style="padding-left:56px"><span class="ic t">TS</span>cart.ts <span class="d">src +14 −2</span></div>
+ <div class="row" style="padding-left:56px"><span class="ic t">TS</span>cart.test.ts <span class="d">test +31 −0</span></div>
+ <div class="row" style="padding-left:40px"><span class="ic">›</span><span class="ic">💬</span>coupons should be case-insensitive <span class="d">48 min ago</span></div>
+ <div class="row" style="padding-left:8px"><span class="ic">›</span><span class="ic">🤖</span>Fix flaky price rounding <span class="d">Codex · 2 days ago · 2 files</span></div>
+ <div class="row" style="padding-left:8px"><span class="ic">›</span><span class="ic">✦</span>Cart totals and tax <span class="d">Claude Code · 5 days ago · 4 files</span></div>
+ <div class="row" style="padding-left:8px"><span class="ic">›</span><span class="ic">✦</span>Set up the project <span class="d">Claude Code · 6 days ago · 9 files</span></div>
+ <div class="row" style="padding-left:8px"><span class="ic">🔒</span>23 older sessions <span class="d">Pro</span></div>
+</div>
+<div class="main">
+ <div class="tabs"><div class="tab">TS cart.ts</div></div>
+ <div class="ed">
+  <div class="l"><span class="n">1</span><span class="c">// Cart helpers</span></div>
+  <div class="l"><span class="n">2</span><span class="k">import</span> { <span class="v">Item</span> } <span class="k">from</span> <span class="s">'./types'</span>;</div>
+  <div class="l"><span class="n">3</span></div>
+  <div class="l ai"><span class="n">4</span><span class="k">export function</span> <span class="f">cartTotal</span>(<span class="v">items</span>: <span class="t">Item</span>[]): <span class="t">number</span> {</div>
+  <div class="l ai"><span class="n">5</span>  <span class="k">return</span> <span class="v">items</span>.<span class="f">reduce</span>((<span class="v">sum</span>, <span class="v">i</span>) =&gt; <span class="v">sum</span> + <span class="v">i</span>.<span class="v">price</span> * <span class="v">i</span>.<span class="v">qty</span>, <span class="num">0</span>);</div>
+  <div class="l"><span class="n">6</span>}</div>
+  <div class="l"><span class="n">7</span></div>
+  <div class="l ai"><span class="n">8</span><span class="k">const</span> <span class="v">COUPONS</span>: <span class="t">Record</span>&lt;<span class="t">string</span>, <span class="t">number</span>&gt; = { <span class="v">SAVE10</span>: <span class="num">0.1</span> };</div>
+  <div class="l"><span class="n">9</span></div>
+  <div class="l ai"><span class="n">10</span><span class="k">export function</span> <span class="f">applyCoupon</span>(<span class="v">total</span>: <span class="t">number</span>, <span class="v">code</span>: <span class="t">string</span>): <span class="t">number</span> {</div>
+  <div class="l ai cur"><span class="n">11</span>  <span class="k">const</span> <span class="v">off</span> = <span class="v">COUPONS</span>[<span class="v">code</span>.<span class="f">toUpperCase</span>()] ?? <span class="num">0</span>;<span class="ghost">✦ Claude Code, 48 min ago · “coupons should be case-insensitive”</span></div>
+  <div class="l ai"><span class="n">12</span>  <span class="k">return</span> <span class="t">Math</span>.<span class="f">round</span>(<span class="v">total</span> * (<span class="num">1</span> - <span class="v">off</span>) * <span class="num">100</span>) / <span class="num">100</span>;</div>
+  <div class="l"><span class="n">13</span>}</div>
+  <div class="l"><span class="n">14</span></div>
+  <div class="l"><span class="n">15</span><span class="c">// TODO: stacking rules (ask finance)</span></div>
+  <div class="hover">
+   <b>✦ Written by Claude Code</b> · 12/14/2026, 10:42 AM (48 min ago)<br>
+   Session: <i>Checkout coupons</i>
+   <q>coupons should be case-insensitive — customers type save10 on mobile and it fails. keep the rounding to cents.</q>
+   <a>Show change</a> · <a>Open session</a> · <a>File history</a>
+  </div>
+ </div>
+</div>
+<div class="status"><span>⎇ main</span><span>✦ 62% AI &nbsp;&nbsp; Ln 11, Col 3 &nbsp;&nbsp; TypeScript</span></div>
+</body></html>

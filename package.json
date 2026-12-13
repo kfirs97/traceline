@@ -1,0 +1,224 @@
+{
+  "name": "traceline",
+  "version": "0.1.0",
+  "displayName": "Traceline — AI Blame & Claude Code / Codex History",
+  "description": "See which lines Claude Code or Codex wrote, and the prompt behind each one. Inline AI blame, session history and prompt search for Claude Code and Codex — kept even after Claude deletes old sessions. Includes an MCP server so your agent can ask why code was written.",
+  "publisher": "branchline",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "SCM Providers",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "claude code",
+    "claude code history",
+    "codex",
+    "codex history",
+    "ai blame",
+    "blame",
+    "agent",
+    "prompt history",
+    "session history",
+    "mcp",
+    "copilot",
+    "ai code"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1b1f2a",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kfirs97/traceline.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kfirs97/traceline/issues"
+  },
+  "homepage": "https://github.com/kfirs97/traceline#readme",
+  "sponsor": {
+    "url": "https://dealership6.gumroad.com/l/support"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "test": "node esbuild.mjs --tests && node --test dist-test/*.test.js",
+    "package": "node esbuild.mjs --production && vsce package --no-dependencies",
+    "e2e": "node esbuild.mjs && esbuild e2e/run.ts e2e/suite.ts --bundle --platform=node --format=cjs --external:vscode --external:@vscode/test-electron --outdir=dist-test/e2e --log-level=warning && node dist-test/e2e/run.js"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "traceline",
+          "title": "Traceline",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "traceline": [
+        {
+          "id": "traceline.sessions",
+          "name": "Agent Sessions"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "traceline.sessions",
+        "contents": "No Claude Code or Codex sessions found for this workspace yet.\n\nTraceline reads the session logs that Claude Code (~/.claude/projects) and Codex (~/.codex/sessions) keep on your machine. Run an agent in this folder and its prompts and edits appear here.\n[Refresh](command:traceline.refresh)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "traceline.refresh",
+        "title": "Refresh",
+        "category": "Traceline",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "traceline.searchPrompts",
+        "title": "Search Agent Prompts",
+        "category": "Traceline",
+        "icon": "$(search)"
+      },
+      {
+        "command": "traceline.whyLine",
+        "title": "Why Was This Line Written?",
+        "category": "Traceline"
+      },
+      {
+        "command": "traceline.fileHistory",
+        "title": "Agent History for This File",
+        "category": "Traceline"
+      },
+      {
+        "command": "traceline.toggleHighlight",
+        "title": "Highlight AI-Written Lines",
+        "category": "Traceline"
+      },
+      {
+        "command": "traceline.setupMcp",
+        "title": "Let Claude Code / Codex Query This History (MCP)",
+        "category": "Traceline",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "traceline.openSession",
+        "title": "Open Session Transcript",
+        "category": "Traceline"
+      },
+      {
+        "command": "traceline.showChange",
+        "title": "Show Agent Change",
+        "category": "Traceline"
+      },
+      {
+        "command": "traceline.enterLicense",
+        "title": "Enter Pro License Key",
+        "category": "Traceline"
+      },
+      {
+        "command": "traceline.removeLicense",
+        "title": "Remove Pro License Key",
+        "category": "Traceline"
+      },
+      {
+        "command": "traceline.buyPro",
+        "title": "Get Traceline Pro",
+        "category": "Traceline"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "traceline.openSession",
+          "when": "false"
+        },
+        {
+          "command": "traceline.showChange",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "traceline.searchPrompts",
+          "when": "view == traceline.sessions",
+          "group": "navigation@1"
+        },
+        {
+          "command": "traceline.refresh",
+          "when": "view == traceline.sessions",
+          "group": "navigation@2"
+        },
+        {
+          "command": "traceline.setupMcp",
+          "when": "view == traceline.sessions",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "traceline.openSession",
+          "when": "view == traceline.sessions && viewItem == session",
+          "group": "inline"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "traceline.whyLine",
+          "when": "resourceScheme == file",
+          "group": "traceline@1"
+        },
+        {
+          "command": "traceline.fileHistory",
+          "when": "resourceScheme == file",
+          "group": "traceline@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Traceline",
+      "properties": {
+        "traceline.currentLineBlame": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show which agent wrote the current line, and the prompt, at the end of the line."
+        },
+        "traceline.statusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the share of AI-written lines of the current file in the status bar."
+        },
+        "traceline.claudeProjectsDir": {
+          "type": "string",
+          "default": "",
+          "description": "Claude Code projects folder. Empty = $CLAUDE_CONFIG_DIR/projects or ~/.claude/projects."
+        },
+        "traceline.codexSessionsDir": {
+          "type": "string",
+          "default": "",
+          "description": "Codex sessions folder. Empty = $CODEX_HOME/sessions or ~/.codex/sessions."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "ovsx": "^1.2.0",
+    "typescript": "^5.9.3"
+  }
+}
