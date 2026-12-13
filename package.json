@@ -1,7 +1,7 @@
 {
   "name": "traceline",
-  "version": "0.1.0",
-  "displayName": "Traceline — AI Blame & Claude Code / Codex History",
+  "version": "0.1.1",
+  "displayName": "Traceline — AI Blame for Claude Code and Codex History",
   "description": "See which lines Claude Code or Codex wrote, and the prompt behind each one. Inline AI blame, session history and prompt search for Claude Code and Codex — kept even after Claude deletes old sessions. Includes an MCP server so your agent can ask why code was written.",
   "publisher": "branchline",
   "license": "SEE LICENSE IN LICENSE",
@@ -9,7 +9,6 @@
     "vscode": "^1.90.0"
   },
   "categories": [
-    "AI",
     "SCM Providers",
     "Visualization",
     "Other"
